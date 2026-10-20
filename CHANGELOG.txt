@@ -1,0 +1,337 @@
+﻿============================================================
+Kaehotic Creations - Horns edition - JOURNAL DES MISES À JOUR
+============================================================
+
+Version 1.3.0  (2026-10-20)  -  Les ailes de Winged Kliff à vos couleurs
+
+  Ajouts
+    - Capes / ailes : les 10 ailes de Winged Kliff (him2142) sont incluses dans le logiciel : Black, Black White, Condor, Condor White, Crow, Crow White, Golden, Golden White, Iron Eagle et Phoenix, chacune avec sa vignette.
+    - Un clic sur une aile l’affiche en 3D sur le corps, à ses couleurs, et la couleur suit les réglages en direct.
+    - « Couleurs des matériaux » : les teintes que le jeu applique aux plumes (dans le .pac_xml de la variante). Les curseurs les décalent toutes et un clic sur une pastille en fixe une à la main.
+    - Les variantes Condor, Condor White et Phoenix ont aussi leur texture de plumes, recolorée avec les mêmes réglages.
+    - « Générer le mod d’ailes » crée la variante complète à vos couleurs, prête pour DMM : les couleurs choisies s’appliquent donc en jeu. Un seul mod d’ailes actif à la fois.
+    - Références incluses : les ailes du jeu (cd_phm_00_cloak_0054_14_02) s’affichent de base avec le corps dans l’onglet Capes / ailes, et les ailes de Winged Kliff (14_01) dès qu’une variante est choisie.
+    - Mod d’ailes déposé à la main : glisse ses textures .dds (ou son .zip) et recolore-les par groupe (Membrane, Os / structure, Autres) avec un aperçu de chaque texture. Le mod généré ne contient que les textures recolorées, au même format et avec toutes leurs mipmaps.
+    - Glisser le .zip d’un mod d’ailes n’importe où dans l’onglet charge à la fois son .pac comme repère gris et ses textures pour la recoloration.
+    - Crédits : him2142 et Winged Kliff ajoutés aux ressources incluses.
+
+Version 1.2.1  (2026-10-20)  -  Ailes du jeu visibles et crédits protégés
+
+  Corrections
+    - Les ailes du jeu (cd_phm_00_cloak_0054_14_02.pac) s’affichent enfin dans Capes / ailes : ce .pac n’a pas de triangles lisibles, sa forme est donc montrée en nuage de points gris.
+    - La référence grise s’affiche automatiquement dès qu’un .pac est déposé dans un onglet.
+    - La tête flottante est masquée dans l’onglet Capes / ailes.
+    - Le médaillon du pied des crédits s’affiche à nouveau dans l’exe.
+    - Glisser le .pac avec ses fichiers voisins (.pac_xml, .hkx, .xml) ne charge plus que le .pac, et chaque erreur indique le nom du fichier en cause.
+
+  Améliorations
+    - Les crédits sont intégrés à l’exe lors de sa construction : la version publique n’a ni le fichier des crédits ni les boutons pour les modifier.
+
+Version 1.2.0  (2026-10-20)  -  Crédits façon codex et ailes de Winged Kliff
+
+  Ajouts
+    - Les crédits se modifient sans toucher au logiciel : Réglages > Crédits > « Modifier les crédits » ouvre le fichier dans le Bloc-notes, puis « Recharger » les met à jour.
+    - Chaque auteur peut avoir son médaillon : le médaillon d’autorisation, une image au choix, ou son initiale dans un cercle doré.
+    - Au tout premier lancement, après le guide, l’historique complet de tout ce qui a été créé s’affiche, étape par étape.
+    - Les onglets Capes / ailes et Autre acceptent le .zip entier d’un mod (ou un .rar / .7z) : s’il contient plusieurs .pac, tu choisis lequel afficher.
+
+  Améliorations
+    - Nouvelle fenêtre de Réglages façon codex : navigation sur le côté, cadre fin, plaques gravées et titres dorés, aux couleurs du thème choisi.
+    - Crédits en deux colonnes (Inspiration et Ressources incluses), une ligne par auteur, et les autorisations dans un pied de fenêtre à part.
+    - Le logo poulpe doré sert de sceau en tête des crédits.
+
+  Corrections
+    - Un .pac glissé directement depuis une fenêtre WinRAR donnait « Failed to fetch » : le logiciel explique maintenant qu’il faut l’extraire d’abord, ou glisser le .zip.
+    - Lâcher un mod d’ailes ailleurs que sur la zone de dépôt, dans Capes / ailes ou Autre, le charge comme référence au lieu de le prendre pour une mise à jour.
+
+Version 1.1.2  (2026-10-20)  -  Démarrage réparé
+
+  Corrections
+    - Le menu vide au lancement (« Impossible de joindre le serveur ») est corrigé : le placement automatique de la fenêtre, qui bloquait le démarrage, a été retiré. La fenêtre s’ouvre comme avant.
+    - Les liens des auteurs dans les crédits s’ouvrent toujours dans ton navigateur.
+
+Version 1.1.1  (2026-10-20)  -  Correctif du démarrage
+
+  Corrections
+    - Au lancement, le menu et les panneaux pouvaient rester vides avec l’erreur « Impossible de joindre le serveur ».
+
+Version 1.1.0  (2026-10-19)  -  Les yeux, la conversion Skyrim et une toute nouvelle interface
+
+  Ajouts
+    - Nouvel onglet « Yeux » : crée tes propres iris et génère un mod d’yeux qui ne contient que des textures d’iris, sans toucher aux autres fichiers du jeu.
+    - Les iris sont générés exactement au format du jeu (DXT5), avec la même taille et le même placement que les originaux.
+    - 72 yeux Starsight sont inclus directement dans l’onglet Yeux, plus les bases « Blanc » et « Noir » de NaiK Misc en tête de liste.
+    - Chaque case indique quel œil du jeu ou de NaiK elle remplace (par exemple « Jeu 0001 : Homme type 2 ») et s’il s’agit de l’œil gauche ou droit.
+    - Hétérochromie : un œil différent pour chaque côté, géré sur toutes les paires NaiK (numéro pair à gauche, impair à droite).
+    - Profils d’yeux comme pour les cornes, avec quatre sous-onglets : Profils, Œil gauche, Œil droit et Mod & jeu ; l’œil droit est « Identique à l’œil gauche » par défaut.
+    - Nouveaux réglages d’œil : cadrage, taille de l’iris dans le blanc, taille de la pupille, pupille en fente verticale et lueur.
+    - Couleur de l’iris avec un curseur de force qui garde les détails, et couleur séparée près de la pupille (membranes) pour avoir deux couleurs dans un œil.
+    - Curseurs « Luminosité de l’iris » et « Contraste de l’iris » pour des yeux bien visibles en jeu, sans qu’un œil sombre vire au noir.
+    - Superposition : les yeux translucides (Lueur, Anneau, Iris clair, Mystique…) se posent sur un « Œil dessous » de ton choix.
+    - Aperçu en direct dans le jeu avec l’ASI : l’œil change en jeu pendant que tu règles, chaque œil de son côté.
+    - Le créateur écrit lui-même la liste des yeux installés pour l’ASI, et la réécrit dès qu’elle manque.
+    - Les couleurs « Yeux » et « Anneau » de l’ASI s’appliquent aux yeux faits avec le créateur, y compris pendant l’aperçu en direct.
+    - Nouvel onglet « Conversion » : glisse un mod Skyrim SE (.rar, .zip, .7z, .bsa ou .nif) et ses objets apparaissent avec une vignette.
+    - Un objet converti peut rejoindre la grille des modèles de cornes, avec ses textures au format du jeu, ou remplacer la lanterne dans la main.
+    - La Conversion lit aussi les mods d’yeux Skyrim et envoie chaque œil dans l’onglet Yeux d’un simple clic.
+    - Nouveau guide « ? » complet en 32 étapes, avec un fond assombri et un halo sur l’élément expliqué ; il ouvre lui-même le bon onglet.
+    - Fenêtre « Nouveautés » affichée après chaque mise à jour, avec ce journal des changements.
+    - Roue « Réglages » avec trois onglets : Ambiance, Animation et Crédits.
+    - Dans les Crédits, les noms des auteurs sont cliquables et ouvrent leur page Nexus.
+    - Un badge de permission s’affiche à côté des auteurs qui ont autorisé l’utilisation de leur travail.
+    - Nouvelle case pour couper les animations de l’interface, et option « Barre de titre Windows classique ».
+
+  Améliorations
+    - Nouvelle interface : menu latéral à gauche (Cornes, Yeux, Main, Capes / ailes, Autre, Conversion) avec des icônes dessinées au trait.
+    - Les catégories de chaque onglet forment désormais une barre de sous-onglets en haut des panneaux.
+    - Nouvel en-tête : logo lumineux et nom à gauche, Jeu, guide, Réglages et langue à droite, avec ses propres boutons réduire, agrandir et fermer.
+    - Intro : le logo reste 5 secondes ; elle est obligatoire au premier lancement et après chaque mise à jour, et désactivable ensuite.
+    - L’aperçu de l’onglet Yeux montre les deux yeux en grand sur le visage.
+    - Au lancement, seule la tête du jeu s’affiche ; la « Référence (gris) » est décochée par défaut.
+    - L’onglet Main accepte les mods de lanterne en .rar et .7z, plus seulement en .zip.
+    - Un avertissement s’affiche quand « Appliquer aussi à la lanterne 0001 » n’est pas cochée.
+    - Les mods de lanterne sortent au même format que les cornes, celui qui fonctionne dans DMM.
+    - Les yeux convertis gardent leur résolution d’origine et sont lissés.
+    - La version et « by Kaeh » sont regroupés dans les Crédits.
+    - ASI mis à jour jusqu’à la version 1.0.12 et inclus dans chaque mod généré.
+
+  Corrections
+    - Correction des yeux tout blancs en jeu : les mods d’yeux sont désormais emballés au format mod.json, comme les cornes.
+    - Correction d’un crash du jeu causé par un iris généré dans un mauvais format.
+    - Les yeux « Lueur » et autres calques translucides ne sont plus pixellisés ni crénelés.
+    - L’hétérochromie ne fonctionnait que sur deux paires NaiK : elle marche maintenant sur toutes.
+    - Un deuxième clic sur un œil dans la Conversion le resélectionne au lieu de le dupliquer.
+    - La petite tête en haut des onglets Yeux et Conversion est maintenant bien cadrée.
+    - Le titre de la fenêtre n’est plus affiché en double.
+
+Version 1.0.0  (2026-10-18)  -  Première version publique : Kaehotic Creations - Horns edition
+
+  Ajouts
+    - Le logiciel devient « Kaehotic Creations - Horns edition », livré en .exe prêt à l’emploi : aucun Python à installer.
+    - Signature de l’auteur sur l’écran de lancement, dans l’en-tête, dans les propriétés du .exe, dans les notices et dans chaque mod généré (auteur « Kaeh »).
+    - Remerciements affichés discrètement en bas de l’écran de lancement.
+    - L’ASI est joint au mod : « Générer » produit un seul .zip pour DMM, avec les cornes dans « Mods » et l’ASI dans « Mods ASI ».
+    - Tes réglages sont enregistrés dans le .zip du mod : dépose-le dans « Profils » pour retrouver ton profil.
+    - 12 nouveaux modèles de cornes tirés du Pack1 (Croissant strié, Bélier sculpté, Grandes volutes, Crête, Antilope, Bélier enroulé, Ramure, Grand bélier, Épines et leurs variantes), chacun avec sa propre texture.
+    - Chaque modèle se pose tout seul sur le crâne, et la couleur comme la pointe colorée fonctionnent sur tous.
+    - Pinceau de zones : peins une partie d’un modèle (pointe, branche…) pour en faire des moyennes ou petites cornes réglables séparément.
+    - Le pinceau de zones propose « Remplir le morceau », la symétrie, un bord adouci et l’annulation (Ctrl+Z) ; les zones sont enregistrées par modèle dans le profil.
+    - Un encadré rouge prévient quand une couleur cuite dans la texture empêche l’ASI de reconnaître les cornes.
+
+  Améliorations
+    - Les mods sont enregistrés par défaut dans un dossier « Sortie » à côté du logiciel.
+    - Chaque génération crée un seul .zip, toujours au même nom, pour remplacer l’ancien mod dans DMM au lieu de s’y ajouter.
+    - Les textures des cornes passent en 2048, quatre fois plus détaillées.
+    - Les mises à jour par glisser-déposer acceptent les gros fichiers (jusqu’à 8 Go) et le .exe utilise bien le code mis à jour.
+    - Les fichiers du logiciel et l’export hors jeu portent le nouveau nom (Kaehotic_Horns.obj).
+    - L’ASI inclus est mis à jour (1.0.1, 1.0.3 puis 1.0.5) et reconnaît les nouveaux modèles pour la couleur en jeu.
+
+  Corrections
+    - Correction d’un crash du jeu au démarrage causé par l’ASI 1.0.0, remplacé par la 1.0.1.
+    - Le mod n’est plus créé deux fois (dossier et .zip) à chaque génération.
+    - Les vignettes des modèles s’affichent maintenant dans la fenêtre du logiciel.
+    - Fini les cornes blanches dans l’aperçu en changeant vite de modèle : la texture attend que la bonne forme soit chargée.
+    - Les modèles ne s’affichent plus cassés ni sans texture : chaque modèle garde sa propre sculpture et ses images d’aperçu.
+    - Correction de l’échec de construction du .exe (icône et interface introuvables).
+
+Version 0.9  (2026-10-18)  -  Alpha : performances, boucle d’oreille et refonte de l’ergonomie
+
+  Ajouts
+    - Nouveau support « Boucle d’oreille gauche » : les cornes peuvent être portées sur la boucle d’oreille en plus du casque.
+    - Fichier dédié à la boucle gauche : seule elle porte les cornes, la boucle droite reste normale.
+    - Option « Afficher la boucle d’oreille dans l’aperçu 3D », avec son point d’accroche qui suit les valeurs du socket.
+    - Mode Déplacer : Ctrl+A sélectionne toutes les cornes, Ctrl+clic un seul ensemble, puis glisser à la souris pour les placer.
+    - Ambiance « Eldritch » (bleu nuit et vert, accents violets) avec le logo du créateur, activée au premier lancement.
+    - Une petite fée cyan lumineuse volette derrière les panneaux (désactivable).
+    - Écran de lancement avec le logo, un cercle de runes, des braises et des volutes d’ombre façon Cthulhu ; le logo devient aussi l’icône du .exe.
+    - Navigation par catégories : 8 boutons (Placement, Cornes, Couleur, Visage, Profils, Mod & jeu, Ambiance, Tout) remplacent la longue colonne de sections.
+    - Nouveau style « Ébène, pointe colorée » avec un curseur « Longueur colorée depuis la pointe ».
+    - L’onglet « Autre » accepte n’importe quel modèle du jeu en .obj ou .pac comme repère gris.
+
+  Améliorations
+    - Aperçu jusqu’à 5 fois plus rapide : chaque mouvement de curseur passe de 0,87 s à 0,13 s en 2D et à 0,20 s en 3D, et la génération du mod de 0,9 s à 0,25 s.
+    - Onglets simplifiés : Ceinture, Torse et Jambes/pieds sont retirés, et « Dos » devient « Capes / ailes », qui ne reconnaît que les capes et ailes.
+    - Placement exact sur la boucle d’oreille, calculé depuis le squelette du jeu : les cornes tombent en jeu à la place de l’aperçu.
+    - Les fichiers de la boucle d’oreille sont rangés au vrai chemin du jeu.
+    - La souris ne règle plus que gauche/droite et hauteur ; la profondeur reste au curseur, et l’aide s’affiche à côté du bouton Déplacer.
+    - Le logiciel démarre dans la langue de Windows (français, anglais, allemand, espagnol ou russe), sauf choix manuel retenu.
+    - Profils en première catégorie, et le dernier profil chargé ou enregistré est réaffiché au démarrage.
+    - Écran de lancement de 6 secondes avec une aura plus douce, fermable d’un clic.
+
+  Corrections
+    - Correction des polygones éclatés en retirant puis remettant la boucle d’oreille (table des niveaux de détail écrite à l’envers), aussi corrigée pour la lanterne.
+    - Les cornes n’apparaissent plus en double quand les deux boucles d’oreille sont portées.
+    - La chaîne dorée de la boucle d’origine ne reste plus à côté des cornes.
+    - Les petites cornes gauches ne se déforment plus et suivent les grandes lors d’un déplacement global.
+    - Les cornes ne sortent plus noires ni huileuses : retour au matériau et aux textures d’origine.
+    - Les panneaux de la lanterne, de Capes / ailes et d’Autre, masqués par erreur depuis les catégories, sont de retour.
+
+
+============================================================
+Kaehotic Creations - Horns edition - CHANGELOG
+============================================================
+
+Version 1.3.0  (2026-10-20)  -  Winged Kliff wings in your colours
+
+  Added
+    - Capes / wings: the 10 Winged Kliff wings (him2142) are bundled with the tool: Black, Black White, Condor, Condor White, Crow, Crow White, Golden, Golden White, Iron Eagle and Phoenix, each with its thumbnail.
+    - Clicking a wing shows it in 3D on the body, in its colours, and the colour follows the settings live.
+    - “Material colours”: the tints the game applies to the feathers (in the variant’s .pac_xml). The sliders shift them all and clicking a swatch sets one by hand.
+    - Condor, Condor White and Phoenix also have their feather texture, recoloured with the same settings.
+    - “Generate the wings mod” creates the whole variant in your colours, ready for DMM, so the chosen colours show in game. Only one wings mod active at a time.
+    - Bundled references: the game wings (cd_phm_00_cloak_0054_14_02) show by default with the body in the Capes / wings tab, and the Winged Kliff wings (14_01) as soon as a variant is picked.
+    - Hand-dropped wings mod: drop its .dds textures (or its .zip) and recolour them per group (Membrane, Bones / frame, Other) with a preview of each texture. The generated mod only holds the recoloured textures, in the same format with all their mipmaps.
+    - Dropping a wings mod’s .zip anywhere in the tab loads both its .pac as the grey guide and its textures for recolouring.
+    - Credits: him2142 and Winged Kliff added to the bundled resources.
+
+Version 1.2.1  (2026-10-20)  -  Game wings visible and protected credits
+
+  Fixed
+    - The game wings (cd_phm_00_cloak_0054_14_02.pac) now show in Capes / wings: this .pac has no readable triangles, so its shape is shown as a grey point cloud.
+    - The grey reference now shows automatically as soon as a .pac is dropped in a tab.
+    - The floating head is hidden in the Capes / wings tab.
+    - The credits footer medallion shows again in the exe.
+    - Dropping the .pac together with its companion files (.pac_xml, .hkx, .xml) now only loads the .pac, and each error names the file involved.
+
+  Improved
+    - Credits are built into the exe when it is built: the public version has neither the credits file nor the buttons to edit them.
+
+Version 1.2.0  (2026-10-20)  -  Codex-style credits and Winged Kliff wings
+
+  Added
+    - Credits can be edited without touching the software: Settings > Credits > “Edit credits” opens the file in Notepad, then “Reload” updates them.
+    - Each author can have a medallion: the permission medallion, any image, or their initial in a golden circle.
+    - On the very first launch, after the guide, the full history of everything created so far is shown, step by step.
+    - The Capes / wings and Other tabs accept a mod’s whole .zip (or a .rar / .7z): if it holds several .pac files, you pick which one to show.
+
+  Improved
+    - New codex-style Settings window: side navigation, thin frame, engraved plates and golden titles, in the colours of the chosen theme.
+    - Credits in two columns (Inspiration and Included assets), one line per author, with permissions in a separate footer.
+    - The golden octopus logo is the seal at the top of the credits.
+
+  Fixed
+    - A .pac dragged straight from a WinRAR window gave “Failed to fetch”: the software now explains to extract it first, or to drop the .zip.
+    - Dropping a wings mod anywhere in the Capes / wings or Other tab now loads it as the reference instead of treating it as an update.
+
+Version 1.1.2  (2026-10-20)  -  Startup repaired
+
+  Fixed
+    - The empty menu at launch (“Cannot reach the server”) is fixed: the automatic window placement, which blocked startup, has been removed. The window opens as before.
+    - Author links in the credits still open in your browser.
+
+Version 1.1.1  (2026-10-20)  -  Startup fix
+
+  Fixed
+    - At launch, the menu and panels could stay empty with a “Cannot reach the server” error.
+
+Version 1.1.0  (2026-10-19)  -  Eyes, Skyrim conversion and a brand-new interface
+
+  Added
+    - New “Eyes” tab: create your own irises and generate an eye mod that contains only iris textures, without touching any other game file.
+    - Irises are generated in the game’s exact format (DXT5), with the same size and placement as the originals.
+    - 72 Starsight eyes are built straight into the Eyes tab, plus the “White” and “Black” NaiK Misc bases at the top of the list.
+    - Each checkbox shows which game or NaiK eye it replaces (for example “Game 0001: Male type 2”) and whether it is the left or right eye.
+    - Heterochromia: a different eye on each side, supported on every NaiK pair (even number on the left, odd number on the right).
+    - Eye profiles just like for horns, with four sub-tabs: Profiles, Left eye, Right eye and Mod & game; the right eye is “Same as left eye” by default.
+    - New eye settings: framing, iris size within the white, pupil size, vertical slit pupil and glow.
+    - Iris colour with a strength slider that keeps the details, plus a separate colour near the pupil (membranes) for two colours in one eye.
+    - “Iris brightness” and “Iris contrast” sliders for eyes that stand out in game, without dark eyes turning black.
+    - Overlays: translucent eyes (Glow, Ring, Clear iris, Mystic…) are laid over an “Underlying eye” of your choice.
+    - Live in-game preview with the ASI: the eye changes in game while you adjust it, each eye on its own side.
+    - The creator writes the list of installed eyes for the ASI itself, and rewrites it whenever it is missing.
+    - The ASI’s “Eyes” and “Ring” colours apply to eyes made with the creator, including during the live preview.
+    - New “Conversion” tab: drop a Skyrim SE mod (.rar, .zip, .7z, .bsa or .nif) and its objects appear with a thumbnail.
+    - A converted object can join the horn model grid, with its textures in the game’s format, or replace the lantern in the hand.
+    - Conversion also reads Skyrim eye mods and sends each eye to the Eyes tab with a single click.
+    - New complete 32-step “?” guide, with a dimmed background and a spotlight on the explained element; it opens the right tab by itself.
+    - “What’s new” window shown after each update, with this changelog.
+    - “Settings” gear with three tabs: Ambience, Animation and Credits.
+    - In the Credits, author names are clickable and open their Nexus page.
+    - A permission badge appears next to authors who allowed their work to be used.
+    - New checkbox to turn off interface animations, and a “Classic Windows title bar” option.
+
+  Improved
+    - New interface: left side menu (Horns, Eyes, Hand, Capes / wings, Other, Conversion) with line-drawn icons.
+    - Each tab’s categories now form a sub-tab bar above the panels.
+    - New header: glowing logo and name on the left, Game, guide, Settings and language on the right, with its own minimise, maximise and close buttons.
+    - Intro: the logo stays for 5 seconds; it is mandatory on first launch and after each update, and can be turned off afterwards.
+    - The Eyes tab preview shows both eyes large on the face.
+    - At launch only the game head is shown; the “Reference (grey)” is unchecked by default.
+    - The Hand tab accepts lantern mods in .rar and .7z, not just .zip.
+    - A warning appears when “Also apply to lantern 0001” is unchecked.
+    - Lantern mods are now packaged in the same format as horn mods, the one that works in DMM.
+    - Converted eyes keep their original resolution and are smoothed.
+    - The version and “by Kaeh” are grouped in the Credits.
+    - ASI updated up to version 1.0.12 and bundled with every generated mod.
+
+  Fixed
+    - Fixed all-white eyes in game: eye mods are now packaged in the mod.json format, like horn mods.
+    - Fixed a game crash caused by an iris generated in the wrong format.
+    - “Glow” eyes and other translucent layers are no longer pixelated or jagged.
+    - Heterochromia only worked on two NaiK pairs: it now works on all of them.
+    - A second click on an eye in Conversion reselects it instead of duplicating it.
+    - The small head at the top of the Eyes and Conversion tabs is now properly framed.
+    - The window title is no longer shown twice.
+
+Version 1.0.0  (2026-10-18)  -  First public release: Kaehotic Creations - Horns edition
+
+  Added
+    - The tool becomes “Kaehotic Creations - Horns edition”, shipped as a ready-to-use .exe: no Python to install.
+    - Author signature on the splash screen, in the header, in the .exe properties, in the readmes and in every generated mod (author “Kaeh”).
+    - Thanks shown discreetly at the bottom of the splash screen.
+    - The ASI is bundled with the mod: “Generate” produces a single .zip for DMM, with the horns in “Mods” and the ASI in “ASI Mods”.
+    - Your settings are stored inside the mod .zip: drop it into “Profiles” to get your profile back.
+    - 12 new horn models from Pack1 (Ridged crescent, Carved ram, Great scrolls, Crest, Antelope, Curled ram, Antlers, Great ram, Spikes and their variants), each with its own texture.
+    - Each model snaps onto the skull by itself, and colour and coloured tip work on all of them.
+    - Zone brush: paint part of a model (tip, branch…) to turn it into medium or small horns adjustable on their own.
+    - The zone brush offers “Fill piece”, symmetry, a soft edge and undo (Ctrl+Z); zones are saved per model in the profile.
+    - A red box warns when a colour baked into the texture prevents the ASI from recognising the horns.
+
+  Improved
+    - Mods are saved by default in an “Output” folder next to the tool.
+    - Each generation creates a single .zip, always with the same name, so it replaces the old mod in DMM instead of piling up.
+    - Horn textures move to 2048, four times more detailed.
+    - Drag-and-drop updates accept large files (up to 8 GB) and the .exe really uses the updated code.
+    - The tool’s files and the out-of-game export use the new name (Kaehotic_Horns.obj).
+    - The bundled ASI is updated (1.0.1, 1.0.3 then 1.0.5) and recognises the new models for in-game colour.
+
+  Fixed
+    - Fixed a game crash on startup caused by ASI 1.0.0, replaced by 1.0.1.
+    - The mod is no longer created twice (folder and .zip) on each generation.
+    - Model thumbnails now display in the tool’s window.
+    - No more white horns in the preview when switching models quickly: the texture waits for the right shape to load.
+    - Models no longer appear broken or untextured: each model keeps its own sculpt and preview images.
+    - Fixed the .exe build failing (icon and interface not found).
+
+Version 0.9  (2026-10-18)  -  Alpha: performance, earring support and usability overhaul
+
+  Added
+    - New “Left earring” support: horns can be worn on the earring as well as on the helmet.
+    - Dedicated file for the left earring: only it carries the horns, the right earring stays normal.
+    - “Show earring in 3D preview” option, with its attachment point following the socket values.
+    - Move mode: Ctrl+A selects all horns, Ctrl+click a single set, then drag with the mouse to place them.
+    - “Eldritch” ambience (night blue and green, purple accents) with the creator’s logo, enabled on first launch.
+    - A small glowing cyan fairy flutters behind the panels (can be turned off).
+    - Splash screen with the logo, a rune circle, embers and Cthulhu-style shadow tendrils; the logo also becomes the .exe icon.
+    - Category navigation: 8 buttons (Placement, Horns, Colour, Face, Profiles, Mod & game, Ambience, All) replace the long column of sections.
+    - New “Ebony, coloured tip” style with a “Coloured length from the tip” slider.
+    - The “Other” tab accepts any game model in .obj or .pac as a grey reference.
+
+  Improved
+    - Preview up to 5 times faster: each slider move drops from 0.87 s to 0.13 s in 2D and 0.20 s in 3D, and mod generation from 0.9 s to 0.25 s.
+    - Simplified tabs: Belt, Torso and Legs/feet are removed, and “Back” becomes “Capes / wings”, which only accepts capes and wings.
+    - Exact earring placement, computed from the game skeleton: horns land in game exactly where the preview shows them.
+    - Earring files are stored at the game’s real path.
+    - The mouse now only sets left/right and height; depth stays on the slider, and the help is shown next to the Move button.
+    - The tool starts in the Windows language (French, English, German, Spanish or Russian), unless a manual choice was saved.
+    - Profiles come first, and the last loaded or saved profile is shown again at startup.
+    - 6-second splash screen with a softer aura, closable with a click.
+
+  Fixed
+    - Fixed shattered polygons when removing and re-equipping the earring (level-of-detail table written backwards), also fixed for the lantern.
+    - Horns no longer appear twice when both earrings are worn.
+    - The original earring’s golden chain no longer stays next to the horns.
+    - The small left horns no longer deform and follow the large ones during a global move.
+    - Horns no longer come out black or oily: back to the original material and textures.
+    - The lantern, Capes / wings and Other panels, hidden by mistake since categories arrived, are back.
+

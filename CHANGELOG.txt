@@ -2,6 +2,109 @@
 Kaehotic Creations - Horns edition - JOURNAL DES MISES À JOUR
 ============================================================
 
+Version 1.3.10  (2026-12-14)  -  Qualité de vie pour les yeux et les cornes
+
+  Ajouts
+    - Annuler / Rétablir couvre maintenant tous les curseurs des cornes (placement, taille, couleur...), pas seulement les déplacements à la souris : boutons Annuler et Rétablir en bas, Ctrl + Z / Ctrl + Y, même quand un curseur a le focus. Un glissement de curseur compte pour une seule étape.
+    - Sauvegarde automatique : les réglages en cours des cornes et des yeux sont gardés pendant que vous travaillez. Si le logiciel se ferme sans enregistrement, il propose de reprendre là où vous en étiez au lancement suivant.
+    - Yeux : chaque couleur (teinte, intérieur) a un champ code couleur (#RRGGBB) et une pipette pour prendre une couleur n’importe où à l’écran. Bouton « Copier vers l’autre œil » en mode hétérochromie.
+    - Profils des cornes et des yeux en vignettes : chaque profil enregistré garde une petite image de son aperçu, et une étoile le met en favori en tête de liste.
+    - Cornes : « Comparer au profil » montre en gris le profil chargé par-dessus vos réglages en cours. « Capture PNG » enregistre l’aperçu 3D dans le dossier de sortie, sous captures.
+    - « Installer dans l’ASI seulement » : avec le support boucle d’oreille, installe seulement le preset dans bin64\KaehoticCreation\presets\horns, sans créer le zip DMM.
+
+Version 1.3.9  (2026-12-14)  -  Mes presets de l’ASI, diagnostic du jeu et tests
+
+  Ajouts
+    - Mod & jeu › Mes presets de l’ASI : la liste des presets de cornes que l’ASI verra au prochain lancement, dans son ordre, avec Renommer et Supprimer. Supprimer ou renommer retire aussi la copie que l’ASI garde dans KaehoticCreation.data : avant, un preset effacé du dossier restait en jeu. Le jeu doit être fermé.
+    - L’ASI ne prend que 15 presets de cornes, Demon Horns et Woods Horns compris. Le logiciel prévient quand il reste peu de place et dit, après chaque génération, quels presets seront ignorés en jeu.
+    - Mod & jeu › Diagnostic du jeu : version de l’exe et build Steam, archives lues et leur format, origine de la boucle d’oreille, de son prefab, du casque 0151 et de la tête de Kliff (votre jeu ou la copie de data/), ASI trouvée et ses modules, presets. Bouton « Copier le rapport » pour une demande d’aide.
+    - Chaque preset installé retient la version du jeu pour laquelle il a été fait. Après une mise à jour du jeu, la pastille du jeu signale les presets à régénérer et propose le bouton « Régénérer tous mes profils ». La version de l’exe du jeu s’affiche aussi dans cette pastille.
+
+  Améliorations
+    - La construction de l’exe lance d’abord des tests (lecture des archives aux formats 2.06 et 2.07.01, presets de l’ASI) : si un test échoue, l’exe n’est pas construit.
+    - Exe de l’auteur : une mise à jour déposée de gamefs.py est maintenant prise en compte (elle était ignorée au profit du code embarqué).
+
+Version 1.3.8  (2026-12-14)  -  Jeu 2.07.01 : lecture des archives fiabilisée, presets dans bin64\KaehoticCreation
+
+  Corrections
+    - Jeu 2.07.01 : les index d’archives (0.pamt) sont lus exactement comme le fait l’ASI : longueur des noms en entier variable (un nom de plus de 127 caractères faisait échouer la lecture de tout le jeu), numéro de .paz sur 16 bits (au-delà de 255, le mauvais .paz était ouvert), fichiers à la racine d’une archive, et table des extensions reconnue même si elle ne commence pas par une extension vide.
+    - Si un index est illisible dans le nouveau format, le logiciel essaie l’ancien (jeu 2.06 et avant) au lieu d’abandonner ce groupe d’archives.
+
+  Améliorations
+    - Les presets de cornes s’installent toujours dans Crimson Desert\bin64\KaehoticCreation\presets\horns (et les yeux dans presets\eyes), même si l’ASI est rangée dans bin64\scripts ou plugins : dans ce cas, une copie est aussi posée à côté de l’ASI, dans le dossier KaehoticCreation qu’elle lit.
+
+Version 1.3.7  (2026-12-14)  -  Jeu 2.07.01 et presets dans presets\horns
+
+  Corrections
+    - Mise à jour pour le jeu 2.07.01 : le jeu a changé le format de ses index d’archives (0.pamt) : les noms sont maintenant reliés par une distance au dossier parent, et les extensions sont rangées dans une table à part. Le logiciel lit les deux formats : la boucle d’oreille, son prefab, le casque 0151 et la tête de Kliff sont de nouveau lus dans votre jeu au lieu des copies de data/.
+    - Jeu 2.07.01 : la pièce de la boucle d’oreille gauche s’appelle maintenant « Earring_L » (au lieu de « CD_Earring_L »), sur les sockets Earring_L_Socket / Earring_L_ChildSocket. Le prefab du jeu est de nouveau reconnu, et la copie de secours de data/ est remplacée par celle du jeu 2.07.01.
+
+  Améliorations
+    - Les presets de cornes s’installent automatiquement à chaque génération dans KaehoticCreation\presets\horns, le dossier que lit l’ASI actuelle (au lieu de presets\cornes). Les presets d’yeux vont dans presets\eyes (au lieu de presets\yeux).
+    - Les presets restés dans les anciens dossiers (presets\cornes, presets\yeux, KaehoticCreation_presets) sont déplacés dans les nouveaux à la génération suivante, sans écraser un preset du même nom déjà présent.
+
+Version 1.3.6  (2026-12-02)  -  Jeu 2.06.01 : boucle d’oreille lue dans votre jeu
+
+  Corrections
+    - Mise à jour pour le jeu 2.06.01 : la boucle d’oreille gauche (.pac et prefab) sur laquelle les cornes sont construites, et le casque 0151 du mode casque, sont maintenant lus directement dans votre jeu installé, comme la tête de Kliff. Le mod généré colle ainsi à votre version du jeu, y compris après les prochaines mises à jour.
+    - Seule la version d’origine du jeu est lue (jamais celle d’un mod installé par DMM), et chaque fichier est vérifié avant usage. Si le jeu est introuvable ou qu’un fichier a changé de forme, le logiciel reprend ses copies de data/ comme avant, et le README du mod indique d’où vient la boucle et pourquoi.
+
+Version 1.3.5  (2026-11-01)  -  Colonne de droite entière et tête de Kliff retrouvée
+
+  Corrections
+    - La colonne de réglages de droite n’est plus coupée : un long message (chemin d’un fichier du jeu) l’élargissait au-delà de l’écran ; le texte passe maintenant à la ligne.
+    - Tête de Kliff : quand le jeu a déplacé ou renommé le fichier d’apparence de Kliff, le logiciel le cherche partout dans les archives (tout fichier .app_xml de Kliff), puis directement sa tête et son corps, au lieu d’abandonner avec « Archives du jeu illisibles ».
+
+Version 1.3.4  (2026-11-01)  -  Presets rangés dans le dossier KaehoticCreation de l’ASI
+
+  Améliorations
+    - Suit la nouvelle ASI, qui range tout dans bin64\KaehoticCreation : les presets de cornes vont dans KaehoticCreation\presets\cornes\<profil>, les presets d’yeux dans KaehoticCreation\presets\yeux\<nom>, et l’aperçu en direct des yeux (KaehoticCreation_eyes.txt) est aussi écrit dans KaehoticCreation. Les anciens dossiers KaehoticCreation_presets sont déplacés par l’ASI à son lancement, rien n’est perdu.
+    - Le zip d’un preset d’yeux contient maintenant le dossier KaehoticCreation à copier tel quel à côté de l’ASI.
+
+Version 1.3.3  (2026-10-31)  -  Nouvelle interface, cornes pour Kliff et complément de l’ASI
+
+  Ajouts
+    - Nouvelle interface : menu d’icônes à gauche (Cornes, Yeux, Conversion), aperçu 3D au centre, réglages dans une colonne à droite. Les cornes se règlent en 4 étapes numérotées : 1 Profil, 2 Placement, 3 Couleur, 4 Mod & jeu, avec Précédent / Suivant et le bouton Générer toujours visible en bas.
+    - Personnage Femme ou Homme (Kliff), au choix dans l’étape Profil et enregistré dans le profil. En mode Homme, les cornes se posent sur la tête de Kliff et le mod est calé sur le squelette masculin.
+    - La tête de Kliff est lue directement dans votre jeu, mods compris : son visage et le crâne de son propre corps (front plus plat). Elle est relue à chaque mise à jour du jeu. Boutons « Relire dans le jeu » et « Exporter Kliff (analyse) ».
+    - Kliff porte les longues oreilles d’elfe du mod Long Elf Ears de sadarum dans l’aperçu 3D, et les cornes s’écartent de ses oreilles. sadarum est ajouté aux crédits.
+    - Support boucle d’oreille pour Kliff : les cornes sont calculées sur le vrai socket de la boucle d’oreille de Kliff (phm_01.pab.sockets.xml).
+    - Complément de l’ASI Kaehotic Creation : des cornes sur la boucle d’oreille sont aussi installées comme preset de l’ASI, dans KaehoticCreation_presets\cornes à côté de l’ASI. Il suffit de les choisir dans l’onglet Cornes de l’ASI, sans DMM. Le logiciel trouve le jeu par Steam et l’ASI dans bin64.
+    - Yeux : par défaut, l’œil devient un preset de l’ASI (KaehoticCreation_presets\yeux\<nom>), posé seulement sur votre personnage : les PNJ ne prennent plus vos yeux. Nommé « Personnel », il remplace le preset personnel de l’ASI. Remplacer un iris du jeu reste possible en cochant sa case.
+    - Annuler / Rétablir pour les déplacements à la souris : boutons dans la barre Déplacer, et Ctrl + Z / Ctrl + Y.
+    - Au premier lancement, le logiciel présente tout ce qu’il sait faire, avec la visite guidée au choix.
+
+  Améliorations
+    - Le logiciel est bien plus léger (environ 160 Mo de moins) : l’ASI n’est plus inclus et se télécharge à part sur la page Nexus de Kaeh. Les fonctions qui marchent avec l’ASI restent.
+    - Les mods générés portent toujours le même nom : « Kaehotic Creation - Personnal Horns » et « Kaehotic Creation - Personnal Eyes ». Le nom du profil reste dans le dossier, le README et la version.
+    - Barre de l’aperçu : Rendu 3D / 3D + 2D / Vues 2D et des pastilles « Afficher ». Les vues 2D se replient pour agrandir la 3D. La matière passe dans l’étape Couleur, l’export hors jeu dans Mod & jeu.
+    - Onglets retirés : Main (lanterne), Capes / ailes et Autre.
+    - Le guide et les crédits sont mis à jour.
+    - Les archives du jeu sont seulement lues, comme le fait l’ASI : aucun fichier du jeu n’est modifié.
+
+  Corrections
+    - Déplacer les cornes à la souris n’accroche plus : elles suivent la souris tout de suite, le calcul complet se fait au lâcher.
+    - Les yeux rouges des PNJ : le mod d’yeux remplaçait des iris du jeu que beaucoup de PNJ utilisent (voir le preset d’yeux de l’ASI).
+    - Le dossier du jeu choisi peut être bin64 : le logiciel remonte à la racine du jeu au lieu de créer un second bin64.
+
+Version 1.3.2  (2026-10-20)  -  Dossier data scellé
+
+  Améliorations
+    - Version publique : les fichiers du dossier data (modèles de cornes, yeux, ailes, textures, références) sont scellés dans un seul fichier, data.kcpak, que seul le logiciel sait lire. Ils ne se copient plus depuis l’explorateur.
+    - Seul data/asi reste un dossier normal : l’ASI est joint tel quel aux mods générés.
+    - Le logiciel fonctionne exactement comme avant et les mods générés sont identiques. Le dossier de l’auteur garde ses fichiers ouverts : le scellage se fait seulement à la construction de la version publique.
+
+Version 1.3.1  (2026-10-20)  -  Version publique verrouillée
+
+  Améliorations
+    - La version publique n’exécute que le code intégré à son exe : un fichier de code ou d’interface déposé à côté est ignoré, et les nouvelles versions se téléchargent sur la page officielle GitHub.
+    - L’interface est compressée dans le code de l’exe : elle n’apparaît plus en clair dans le dossier temporaire de Windows.
+    - Une clé d’auteur (cle_auteur.txt) est créée à la construction et reste dans le dossier de l’auteur : elle garde les crédits modifiables et les mises à jour par glisser-déposer. Elle n’est jamais copiée dans la version publique.
+
+  Corrections
+    - Un credits.json ajouté à la main dans la version publique ne remplace plus les crédits intégrés.
+    - La notice donne l’adresse de la page officielle de téléchargement.
+
 Version 1.3.0  (2026-10-20)  -  Les ailes de Winged Kliff à vos couleurs
 
   Ajouts
@@ -170,6 +273,78 @@ Version 0.9  (2026-10-18)  -  Alpha : performances, boucle d’oreille et refont
 ============================================================
 Kaehotic Creations - Horns edition - CHANGELOG
 ============================================================
+
+Version 1.3.7  (2026-12-14)  -  Game 2.07.01 and presets in presets\horns
+
+  Fixed
+    - Update for game 2.07.01: the game changed the format of its archive indexes (0.pamt): names are now linked by a distance to their parent folder, and extensions sit in a separate table. The tool reads both formats: the earring, its prefab, helmet 0151 and Kliff’s head are read from your game again instead of the data/ copies.
+    - Game 2.07.01: the left earring part is now called “Earring_L” (instead of “CD_Earring_L”), on the Earring_L_Socket / Earring_L_ChildSocket sockets. The game’s prefab is recognised again, and the fallback copy in data/ is replaced by the game 2.07.01 one.
+
+  Improved
+    - Horn presets are installed automatically on every generation in KaehoticCreation\presets\horns, the folder the current ASI reads (instead of presets\cornes). Eye presets go to presets\eyes (instead of presets\yeux).
+    - Presets left in the old folders (presets\cornes, presets\yeux, KaehoticCreation_presets) are moved to the new ones on the next generation, without overwriting a preset of the same name already there.
+
+Version 1.3.6  (2026-12-02)  -  Game 2.06.01: earring read from your game
+
+  Fixed
+    - Update for game 2.06.01: the left earring (.pac and prefab) the horns are built on, and helmet 0151 in helmet mode, are now read straight from your installed game, like Kliff’s head. The generated mod therefore matches your game version, including after future updates.
+    - Only the game’s original version is read (never one from a mod installed by DMM), and each file is checked before use. If the game cannot be found or a file changed shape, the tool falls back to its data/ copies as before, and the mod’s README says where the earring came from and why.
+
+Version 1.3.5  (2026-11-01)  -  Full right column and Kliff's head found again
+
+  Fixed
+    - The right settings column is no longer cut: a long message (a game file path) widened it past the screen; the text now wraps.
+    - Kliff’s head: when the game moved or renamed Kliff’s appearance file, the tool now searches the whole archive for it (any Kliff .app_xml), then his head and body directly, instead of giving up with “game archives unreadable”.
+
+Version 1.3.4  (2026-11-01)  -  Presets stored in the ASI’s KaehoticCreation folder
+
+  Improved
+    - Follows the new ASI, which keeps everything in bin64\KaehoticCreation: horn presets go to KaehoticCreation\presets\cornes\<profile>, eye presets to KaehoticCreation\presets\yeux\<name>, and the live eye preview (KaehoticCreation_eyes.txt) is written there too. Old KaehoticCreation_presets folders are moved by the ASI when it starts, nothing is lost.
+    - An eye preset zip now holds the KaehoticCreation folder, to copy as is next to the ASI.
+
+Version 1.3.3  (2026-10-31)  -  New interface, horns for Kliff and companion to the ASI
+
+  Added
+    - New interface: icon menu on the left (Horns, Eyes, Conversion), 3D preview in the centre, settings in a column on the right. Horns are set in 4 numbered steps: 1 Profile, 2 Placement, 3 Colour, 4 Mod & game, with Previous / Next and the Generate button always visible at the bottom.
+    - Female or Male (Kliff) character, chosen in the Profile step and saved in the profile. In Male mode the horns sit on Kliff’s head and the mod is fitted to the male skeleton.
+    - Kliff’s head is read straight from your game, mods included: his face and the skull of his own body (flatter forehead). It is read again after each game update. “Read from the game again” and “Export Kliff (analysis)” buttons.
+    - Kliff wears the long elf ears of sadarum’s Long Elf Ears mod in the 3D preview, and the horns keep clear of his ears. sadarum is added to the credits.
+    - Earring support for Kliff: the horns are computed on the real socket of Kliff’s earring (phm_01.pab.sockets.xml).
+    - Companion to the Kaehotic Creation ASI: horns on the earring are also installed as an ASI preset, in KaehoticCreation_presets\cornes next to the ASI. Just pick them in the ASI’s Horns tab, no DMM needed. The tool finds the game through Steam and the ASI in bin64.
+    - Eyes: by default the eye becomes an ASI preset (KaehoticCreation_presets\yeux\<name>), put only on your character: NPCs no longer get your eyes. Named “Personnel”, it replaces the ASI’s personal preset. Replacing a game iris is still possible by ticking its box.
+    - Undo / Redo for mouse moves: buttons in the Move bar, and Ctrl + Z / Ctrl + Y.
+    - On first launch the tool shows everything it can do, with the guided tour if you want it.
+
+  Improved
+    - The tool is much lighter (about 160 MB less): the ASI is no longer bundled and is downloaded separately from Kaeh’s Nexus page. The features that work with the ASI stay.
+    - Generated mods always have the same name: “Kaehotic Creation - Personnal Horns” and “Kaehotic Creation - Personnal Eyes”. The profile name stays in the folder, the README and the version.
+    - Preview bar: 3D render / 3D + 2D / 2D views and “Show” chips. The 2D views fold away to enlarge the 3D. Material moves to the Colour step, out-of-game export to Mod & game.
+    - Tabs removed: Hand (lantern), Capes / wings and Other.
+    - The guide and credits are updated.
+    - Game archives are only read, the way the ASI reads them: no game file is changed.
+
+  Fixed
+    - Moving horns with the mouse no longer lags: they follow the mouse right away, the full computation runs on release.
+    - NPC red eyes: the eye mod replaced game irises that many NPCs use (see the ASI eye preset).
+    - The chosen game folder can be bin64: the tool goes up to the game root instead of creating a second bin64.
+
+Version 1.3.2  (2026-10-20)  -  Sealed data folder
+
+  Improved
+    - Public version: the files of the data folder (horn models, eyes, wings, textures, references) are sealed in a single file, data.kcpak, that only the tool can read. They can no longer be copied from File Explorer.
+    - Only data/asi stays a normal folder: the ASI is attached as is to generated mods.
+    - The tool works exactly as before and generated mods are identical. The author’s folder keeps its files open: sealing only happens when the public version is built.
+
+Version 1.3.1  (2026-10-20)  -  Locked public version
+
+  Improved
+    - The public version only runs the code built into its exe: code or interface files dropped next to it are ignored, and new versions are downloaded from the official GitHub page.
+    - The interface is compressed inside the exe’s code: it no longer appears as a plain file in the Windows temp folder.
+    - An author key (cle_auteur.txt) is created at build time and stays in the author’s folder: it keeps the credits editable and drag-and-drop updates working. It is never copied into the public version.
+
+  Fixed
+    - A credits.json added by hand to the public version no longer replaces the built-in credits.
+    - The readme gives the address of the official download page.
 
 Version 1.3.0  (2026-10-20)  -  Winged Kliff wings in your colours
 

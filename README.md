@@ -1,8 +1,5 @@
 # Kaehotic Creations — Crimson Desert Mods
 
-
-## English
-
 **Kaehotic Creations — Horns edition** is a Windows tool to make your own horns and eyes for Crimson Desert. Place the horns on your character's face, preview them in 3D, colour them, then the tool generates a mod ready to import with DMM, or a preset for the Kaehotic Creation ASI. **No game file is changed**: the tool only reads the game archives.
 
 | | |
@@ -11,7 +8,7 @@
 | **Game** | Crimson Desert 2.07.01 (also works with 2.06) |
 | **System** | Windows 10 or 11 |
 | **Mod install** | Definitive Mod Manager (DMM), or the Kaehotic Creation ASI |
-| **Languages** | Français, English, Deutsch, Español, Русский |
+| **Languages** | English, Français, Deutsch, Español, Русский |
 
 ### Features
 
@@ -79,11 +76,11 @@ The ASI takes at most **15 horn presets**, Demon Horns and Woods Horns included.
 
 ### Updates
 
-See [CHANGELOG.txt](CHANGELOG.txt) (in French). The full history is also shown in the tool.
+See [CHANGELOG.txt](CHANGELOG.txt). The full history is also shown in the tool.
 
 ---
 
-## Credits / Crédits
+## Credits
 
 Kaehotic Creations is created by **Kaeh**.
 
@@ -101,7 +98,7 @@ Included with permission (full list in the software, *Settings > Credits*):
 All third-party content remains the property of its authors.
 Crimson Desert belongs to Pearl Abyss. This project is not affiliated with Pearl Abyss.
 
-## License / Licence
+## License
 
 Copyright (c) 2026 Kaeh. All rights reserved. See [LICENSE](LICENSE).
 

@@ -1,278 +1,37 @@
 ﻿============================================================
-Kaehotic Creations - Horns edition - JOURNAL DES MISES À JOUR
-============================================================
-
-Version 1.3.10  (2026-12-14)  -  Qualité de vie pour les yeux et les cornes
-
-  Ajouts
-    - Annuler / Rétablir couvre maintenant tous les curseurs des cornes (placement, taille, couleur...), pas seulement les déplacements à la souris : boutons Annuler et Rétablir en bas, Ctrl + Z / Ctrl + Y, même quand un curseur a le focus. Un glissement de curseur compte pour une seule étape.
-    - Sauvegarde automatique : les réglages en cours des cornes et des yeux sont gardés pendant que vous travaillez. Si le logiciel se ferme sans enregistrement, il propose de reprendre là où vous en étiez au lancement suivant.
-    - Yeux : chaque couleur (teinte, intérieur) a un champ code couleur (#RRGGBB) et une pipette pour prendre une couleur n’importe où à l’écran. Bouton « Copier vers l’autre œil » en mode hétérochromie.
-    - Profils des cornes et des yeux en vignettes : chaque profil enregistré garde une petite image de son aperçu, et une étoile le met en favori en tête de liste.
-    - Cornes : « Comparer au profil » montre en gris le profil chargé par-dessus vos réglages en cours. « Capture PNG » enregistre l’aperçu 3D dans le dossier de sortie, sous captures.
-    - « Installer dans l’ASI seulement » : avec le support boucle d’oreille, installe seulement le preset dans bin64\KaehoticCreation\presets\horns, sans créer le zip DMM.
-
-Version 1.3.9  (2026-12-14)  -  Mes presets de l’ASI, diagnostic du jeu et tests
-
-  Ajouts
-    - Mod & jeu › Mes presets de l’ASI : la liste des presets de cornes que l’ASI verra au prochain lancement, dans son ordre, avec Renommer et Supprimer. Supprimer ou renommer retire aussi la copie que l’ASI garde dans KaehoticCreation.data : avant, un preset effacé du dossier restait en jeu. Le jeu doit être fermé.
-    - L’ASI ne prend que 15 presets de cornes, Demon Horns et Woods Horns compris. Le logiciel prévient quand il reste peu de place et dit, après chaque génération, quels presets seront ignorés en jeu.
-    - Mod & jeu › Diagnostic du jeu : version de l’exe et build Steam, archives lues et leur format, origine de la boucle d’oreille, de son prefab, du casque 0151 et de la tête de Kliff (votre jeu ou la copie de data/), ASI trouvée et ses modules, presets. Bouton « Copier le rapport » pour une demande d’aide.
-    - Chaque preset installé retient la version du jeu pour laquelle il a été fait. Après une mise à jour du jeu, la pastille du jeu signale les presets à régénérer et propose le bouton « Régénérer tous mes profils ». La version de l’exe du jeu s’affiche aussi dans cette pastille.
-
-  Améliorations
-    - La construction de l’exe lance d’abord des tests (lecture des archives aux formats 2.06 et 2.07.01, presets de l’ASI) : si un test échoue, l’exe n’est pas construit.
-    - Exe de l’auteur : une mise à jour déposée de gamefs.py est maintenant prise en compte (elle était ignorée au profit du code embarqué).
-
-Version 1.3.8  (2026-12-14)  -  Jeu 2.07.01 : lecture des archives fiabilisée, presets dans bin64\KaehoticCreation
-
-  Corrections
-    - Jeu 2.07.01 : les index d’archives (0.pamt) sont lus exactement comme le fait l’ASI : longueur des noms en entier variable (un nom de plus de 127 caractères faisait échouer la lecture de tout le jeu), numéro de .paz sur 16 bits (au-delà de 255, le mauvais .paz était ouvert), fichiers à la racine d’une archive, et table des extensions reconnue même si elle ne commence pas par une extension vide.
-    - Si un index est illisible dans le nouveau format, le logiciel essaie l’ancien (jeu 2.06 et avant) au lieu d’abandonner ce groupe d’archives.
-
-  Améliorations
-    - Les presets de cornes s’installent toujours dans Crimson Desert\bin64\KaehoticCreation\presets\horns (et les yeux dans presets\eyes), même si l’ASI est rangée dans bin64\scripts ou plugins : dans ce cas, une copie est aussi posée à côté de l’ASI, dans le dossier KaehoticCreation qu’elle lit.
-
-Version 1.3.7  (2026-12-14)  -  Jeu 2.07.01 et presets dans presets\horns
-
-  Corrections
-    - Mise à jour pour le jeu 2.07.01 : le jeu a changé le format de ses index d’archives (0.pamt) : les noms sont maintenant reliés par une distance au dossier parent, et les extensions sont rangées dans une table à part. Le logiciel lit les deux formats : la boucle d’oreille, son prefab, le casque 0151 et la tête de Kliff sont de nouveau lus dans votre jeu au lieu des copies de data/.
-    - Jeu 2.07.01 : la pièce de la boucle d’oreille gauche s’appelle maintenant « Earring_L » (au lieu de « CD_Earring_L »), sur les sockets Earring_L_Socket / Earring_L_ChildSocket. Le prefab du jeu est de nouveau reconnu, et la copie de secours de data/ est remplacée par celle du jeu 2.07.01.
-
-  Améliorations
-    - Les presets de cornes s’installent automatiquement à chaque génération dans KaehoticCreation\presets\horns, le dossier que lit l’ASI actuelle (au lieu de presets\cornes). Les presets d’yeux vont dans presets\eyes (au lieu de presets\yeux).
-    - Les presets restés dans les anciens dossiers (presets\cornes, presets\yeux, KaehoticCreation_presets) sont déplacés dans les nouveaux à la génération suivante, sans écraser un preset du même nom déjà présent.
-
-Version 1.3.6  (2026-12-02)  -  Jeu 2.06.01 : boucle d’oreille lue dans votre jeu
-
-  Corrections
-    - Mise à jour pour le jeu 2.06.01 : la boucle d’oreille gauche (.pac et prefab) sur laquelle les cornes sont construites, et le casque 0151 du mode casque, sont maintenant lus directement dans votre jeu installé, comme la tête de Kliff. Le mod généré colle ainsi à votre version du jeu, y compris après les prochaines mises à jour.
-    - Seule la version d’origine du jeu est lue (jamais celle d’un mod installé par DMM), et chaque fichier est vérifié avant usage. Si le jeu est introuvable ou qu’un fichier a changé de forme, le logiciel reprend ses copies de data/ comme avant, et le README du mod indique d’où vient la boucle et pourquoi.
-
-Version 1.3.5  (2026-11-01)  -  Colonne de droite entière et tête de Kliff retrouvée
-
-  Corrections
-    - La colonne de réglages de droite n’est plus coupée : un long message (chemin d’un fichier du jeu) l’élargissait au-delà de l’écran ; le texte passe maintenant à la ligne.
-    - Tête de Kliff : quand le jeu a déplacé ou renommé le fichier d’apparence de Kliff, le logiciel le cherche partout dans les archives (tout fichier .app_xml de Kliff), puis directement sa tête et son corps, au lieu d’abandonner avec « Archives du jeu illisibles ».
-
-Version 1.3.4  (2026-11-01)  -  Presets rangés dans le dossier KaehoticCreation de l’ASI
-
-  Améliorations
-    - Suit la nouvelle ASI, qui range tout dans bin64\KaehoticCreation : les presets de cornes vont dans KaehoticCreation\presets\cornes\<profil>, les presets d’yeux dans KaehoticCreation\presets\yeux\<nom>, et l’aperçu en direct des yeux (KaehoticCreation_eyes.txt) est aussi écrit dans KaehoticCreation. Les anciens dossiers KaehoticCreation_presets sont déplacés par l’ASI à son lancement, rien n’est perdu.
-    - Le zip d’un preset d’yeux contient maintenant le dossier KaehoticCreation à copier tel quel à côté de l’ASI.
-
-Version 1.3.3  (2026-10-31)  -  Nouvelle interface, cornes pour Kliff et complément de l’ASI
-
-  Ajouts
-    - Nouvelle interface : menu d’icônes à gauche (Cornes, Yeux, Conversion), aperçu 3D au centre, réglages dans une colonne à droite. Les cornes se règlent en 4 étapes numérotées : 1 Profil, 2 Placement, 3 Couleur, 4 Mod & jeu, avec Précédent / Suivant et le bouton Générer toujours visible en bas.
-    - Personnage Femme ou Homme (Kliff), au choix dans l’étape Profil et enregistré dans le profil. En mode Homme, les cornes se posent sur la tête de Kliff et le mod est calé sur le squelette masculin.
-    - La tête de Kliff est lue directement dans votre jeu, mods compris : son visage et le crâne de son propre corps (front plus plat). Elle est relue à chaque mise à jour du jeu. Boutons « Relire dans le jeu » et « Exporter Kliff (analyse) ».
-    - Kliff porte les longues oreilles d’elfe du mod Long Elf Ears de sadarum dans l’aperçu 3D, et les cornes s’écartent de ses oreilles. sadarum est ajouté aux crédits.
-    - Support boucle d’oreille pour Kliff : les cornes sont calculées sur le vrai socket de la boucle d’oreille de Kliff (phm_01.pab.sockets.xml).
-    - Complément de l’ASI Kaehotic Creation : des cornes sur la boucle d’oreille sont aussi installées comme preset de l’ASI, dans KaehoticCreation_presets\cornes à côté de l’ASI. Il suffit de les choisir dans l’onglet Cornes de l’ASI, sans DMM. Le logiciel trouve le jeu par Steam et l’ASI dans bin64.
-    - Yeux : par défaut, l’œil devient un preset de l’ASI (KaehoticCreation_presets\yeux\<nom>), posé seulement sur votre personnage : les PNJ ne prennent plus vos yeux. Nommé « Personnel », il remplace le preset personnel de l’ASI. Remplacer un iris du jeu reste possible en cochant sa case.
-    - Annuler / Rétablir pour les déplacements à la souris : boutons dans la barre Déplacer, et Ctrl + Z / Ctrl + Y.
-    - Au premier lancement, le logiciel présente tout ce qu’il sait faire, avec la visite guidée au choix.
-
-  Améliorations
-    - Le logiciel est bien plus léger (environ 160 Mo de moins) : l’ASI n’est plus inclus et se télécharge à part sur la page Nexus de Kaeh. Les fonctions qui marchent avec l’ASI restent.
-    - Les mods générés portent toujours le même nom : « Kaehotic Creation - Personnal Horns » et « Kaehotic Creation - Personnal Eyes ». Le nom du profil reste dans le dossier, le README et la version.
-    - Barre de l’aperçu : Rendu 3D / 3D + 2D / Vues 2D et des pastilles « Afficher ». Les vues 2D se replient pour agrandir la 3D. La matière passe dans l’étape Couleur, l’export hors jeu dans Mod & jeu.
-    - Onglets retirés : Main (lanterne), Capes / ailes et Autre.
-    - Le guide et les crédits sont mis à jour.
-    - Les archives du jeu sont seulement lues, comme le fait l’ASI : aucun fichier du jeu n’est modifié.
-
-  Corrections
-    - Déplacer les cornes à la souris n’accroche plus : elles suivent la souris tout de suite, le calcul complet se fait au lâcher.
-    - Les yeux rouges des PNJ : le mod d’yeux remplaçait des iris du jeu que beaucoup de PNJ utilisent (voir le preset d’yeux de l’ASI).
-    - Le dossier du jeu choisi peut être bin64 : le logiciel remonte à la racine du jeu au lieu de créer un second bin64.
-
-Version 1.3.2  (2026-10-20)  -  Dossier data scellé
-
-  Améliorations
-    - Version publique : les fichiers du dossier data (modèles de cornes, yeux, ailes, textures, références) sont scellés dans un seul fichier, data.kcpak, que seul le logiciel sait lire. Ils ne se copient plus depuis l’explorateur.
-    - Seul data/asi reste un dossier normal : l’ASI est joint tel quel aux mods générés.
-    - Le logiciel fonctionne exactement comme avant et les mods générés sont identiques. Le dossier de l’auteur garde ses fichiers ouverts : le scellage se fait seulement à la construction de la version publique.
-
-Version 1.3.1  (2026-10-20)  -  Version publique verrouillée
-
-  Améliorations
-    - La version publique n’exécute que le code intégré à son exe : un fichier de code ou d’interface déposé à côté est ignoré, et les nouvelles versions se téléchargent sur la page officielle GitHub.
-    - L’interface est compressée dans le code de l’exe : elle n’apparaît plus en clair dans le dossier temporaire de Windows.
-    - Une clé d’auteur (cle_auteur.txt) est créée à la construction et reste dans le dossier de l’auteur : elle garde les crédits modifiables et les mises à jour par glisser-déposer. Elle n’est jamais copiée dans la version publique.
-
-  Corrections
-    - Un credits.json ajouté à la main dans la version publique ne remplace plus les crédits intégrés.
-    - La notice donne l’adresse de la page officielle de téléchargement.
-
-Version 1.3.0  (2026-10-20)  -  Les ailes de Winged Kliff à vos couleurs
-
-  Ajouts
-    - Capes / ailes : les 10 ailes de Winged Kliff (him2142) sont incluses dans le logiciel : Black, Black White, Condor, Condor White, Crow, Crow White, Golden, Golden White, Iron Eagle et Phoenix, chacune avec sa vignette.
-    - Un clic sur une aile l’affiche en 3D sur le corps, à ses couleurs, et la couleur suit les réglages en direct.
-    - « Couleurs des matériaux » : les teintes que le jeu applique aux plumes (dans le .pac_xml de la variante). Les curseurs les décalent toutes et un clic sur une pastille en fixe une à la main.
-    - Les variantes Condor, Condor White et Phoenix ont aussi leur texture de plumes, recolorée avec les mêmes réglages.
-    - « Générer le mod d’ailes » crée la variante complète à vos couleurs, prête pour DMM : les couleurs choisies s’appliquent donc en jeu. Un seul mod d’ailes actif à la fois.
-    - Références incluses : les ailes du jeu (cd_phm_00_cloak_0054_14_02) s’affichent de base avec le corps dans l’onglet Capes / ailes, et les ailes de Winged Kliff (14_01) dès qu’une variante est choisie.
-    - Mod d’ailes déposé à la main : glisse ses textures .dds (ou son .zip) et recolore-les par groupe (Membrane, Os / structure, Autres) avec un aperçu de chaque texture. Le mod généré ne contient que les textures recolorées, au même format et avec toutes leurs mipmaps.
-    - Glisser le .zip d’un mod d’ailes n’importe où dans l’onglet charge à la fois son .pac comme repère gris et ses textures pour la recoloration.
-    - Crédits : him2142 et Winged Kliff ajoutés aux ressources incluses.
-
-Version 1.2.1  (2026-10-20)  -  Ailes du jeu visibles et crédits protégés
-
-  Corrections
-    - Les ailes du jeu (cd_phm_00_cloak_0054_14_02.pac) s’affichent enfin dans Capes / ailes : ce .pac n’a pas de triangles lisibles, sa forme est donc montrée en nuage de points gris.
-    - La référence grise s’affiche automatiquement dès qu’un .pac est déposé dans un onglet.
-    - La tête flottante est masquée dans l’onglet Capes / ailes.
-    - Le médaillon du pied des crédits s’affiche à nouveau dans l’exe.
-    - Glisser le .pac avec ses fichiers voisins (.pac_xml, .hkx, .xml) ne charge plus que le .pac, et chaque erreur indique le nom du fichier en cause.
-
-  Améliorations
-    - Les crédits sont intégrés à l’exe lors de sa construction : la version publique n’a ni le fichier des crédits ni les boutons pour les modifier.
-
-Version 1.2.0  (2026-10-20)  -  Crédits façon codex et ailes de Winged Kliff
-
-  Ajouts
-    - Les crédits se modifient sans toucher au logiciel : Réglages > Crédits > « Modifier les crédits » ouvre le fichier dans le Bloc-notes, puis « Recharger » les met à jour.
-    - Chaque auteur peut avoir son médaillon : le médaillon d’autorisation, une image au choix, ou son initiale dans un cercle doré.
-    - Au tout premier lancement, après le guide, l’historique complet de tout ce qui a été créé s’affiche, étape par étape.
-    - Les onglets Capes / ailes et Autre acceptent le .zip entier d’un mod (ou un .rar / .7z) : s’il contient plusieurs .pac, tu choisis lequel afficher.
-
-  Améliorations
-    - Nouvelle fenêtre de Réglages façon codex : navigation sur le côté, cadre fin, plaques gravées et titres dorés, aux couleurs du thème choisi.
-    - Crédits en deux colonnes (Inspiration et Ressources incluses), une ligne par auteur, et les autorisations dans un pied de fenêtre à part.
-    - Le logo poulpe doré sert de sceau en tête des crédits.
-
-  Corrections
-    - Un .pac glissé directement depuis une fenêtre WinRAR donnait « Failed to fetch » : le logiciel explique maintenant qu’il faut l’extraire d’abord, ou glisser le .zip.
-    - Lâcher un mod d’ailes ailleurs que sur la zone de dépôt, dans Capes / ailes ou Autre, le charge comme référence au lieu de le prendre pour une mise à jour.
-
-Version 1.1.2  (2026-10-20)  -  Démarrage réparé
-
-  Corrections
-    - Le menu vide au lancement (« Impossible de joindre le serveur ») est corrigé : le placement automatique de la fenêtre, qui bloquait le démarrage, a été retiré. La fenêtre s’ouvre comme avant.
-    - Les liens des auteurs dans les crédits s’ouvrent toujours dans ton navigateur.
-
-Version 1.1.1  (2026-10-20)  -  Correctif du démarrage
-
-  Corrections
-    - Au lancement, le menu et les panneaux pouvaient rester vides avec l’erreur « Impossible de joindre le serveur ».
-
-Version 1.1.0  (2026-10-19)  -  Les yeux, la conversion Skyrim et une toute nouvelle interface
-
-  Ajouts
-    - Nouvel onglet « Yeux » : crée tes propres iris et génère un mod d’yeux qui ne contient que des textures d’iris, sans toucher aux autres fichiers du jeu.
-    - Les iris sont générés exactement au format du jeu (DXT5), avec la même taille et le même placement que les originaux.
-    - 72 yeux Starsight sont inclus directement dans l’onglet Yeux, plus les bases « Blanc » et « Noir » de NaiK Misc en tête de liste.
-    - Chaque case indique quel œil du jeu ou de NaiK elle remplace (par exemple « Jeu 0001 : Homme type 2 ») et s’il s’agit de l’œil gauche ou droit.
-    - Hétérochromie : un œil différent pour chaque côté, géré sur toutes les paires NaiK (numéro pair à gauche, impair à droite).
-    - Profils d’yeux comme pour les cornes, avec quatre sous-onglets : Profils, Œil gauche, Œil droit et Mod & jeu ; l’œil droit est « Identique à l’œil gauche » par défaut.
-    - Nouveaux réglages d’œil : cadrage, taille de l’iris dans le blanc, taille de la pupille, pupille en fente verticale et lueur.
-    - Couleur de l’iris avec un curseur de force qui garde les détails, et couleur séparée près de la pupille (membranes) pour avoir deux couleurs dans un œil.
-    - Curseurs « Luminosité de l’iris » et « Contraste de l’iris » pour des yeux bien visibles en jeu, sans qu’un œil sombre vire au noir.
-    - Superposition : les yeux translucides (Lueur, Anneau, Iris clair, Mystique…) se posent sur un « Œil dessous » de ton choix.
-    - Aperçu en direct dans le jeu avec l’ASI : l’œil change en jeu pendant que tu règles, chaque œil de son côté.
-    - Le créateur écrit lui-même la liste des yeux installés pour l’ASI, et la réécrit dès qu’elle manque.
-    - Les couleurs « Yeux » et « Anneau » de l’ASI s’appliquent aux yeux faits avec le créateur, y compris pendant l’aperçu en direct.
-    - Nouvel onglet « Conversion » : glisse un mod Skyrim SE (.rar, .zip, .7z, .bsa ou .nif) et ses objets apparaissent avec une vignette.
-    - Un objet converti peut rejoindre la grille des modèles de cornes, avec ses textures au format du jeu, ou remplacer la lanterne dans la main.
-    - La Conversion lit aussi les mods d’yeux Skyrim et envoie chaque œil dans l’onglet Yeux d’un simple clic.
-    - Nouveau guide « ? » complet en 32 étapes, avec un fond assombri et un halo sur l’élément expliqué ; il ouvre lui-même le bon onglet.
-    - Fenêtre « Nouveautés » affichée après chaque mise à jour, avec ce journal des changements.
-    - Roue « Réglages » avec trois onglets : Ambiance, Animation et Crédits.
-    - Dans les Crédits, les noms des auteurs sont cliquables et ouvrent leur page Nexus.
-    - Un badge de permission s’affiche à côté des auteurs qui ont autorisé l’utilisation de leur travail.
-    - Nouvelle case pour couper les animations de l’interface, et option « Barre de titre Windows classique ».
-
-  Améliorations
-    - Nouvelle interface : menu latéral à gauche (Cornes, Yeux, Main, Capes / ailes, Autre, Conversion) avec des icônes dessinées au trait.
-    - Les catégories de chaque onglet forment désormais une barre de sous-onglets en haut des panneaux.
-    - Nouvel en-tête : logo lumineux et nom à gauche, Jeu, guide, Réglages et langue à droite, avec ses propres boutons réduire, agrandir et fermer.
-    - Intro : le logo reste 5 secondes ; elle est obligatoire au premier lancement et après chaque mise à jour, et désactivable ensuite.
-    - L’aperçu de l’onglet Yeux montre les deux yeux en grand sur le visage.
-    - Au lancement, seule la tête du jeu s’affiche ; la « Référence (gris) » est décochée par défaut.
-    - L’onglet Main accepte les mods de lanterne en .rar et .7z, plus seulement en .zip.
-    - Un avertissement s’affiche quand « Appliquer aussi à la lanterne 0001 » n’est pas cochée.
-    - Les mods de lanterne sortent au même format que les cornes, celui qui fonctionne dans DMM.
-    - Les yeux convertis gardent leur résolution d’origine et sont lissés.
-    - La version et « by Kaeh » sont regroupés dans les Crédits.
-    - ASI mis à jour jusqu’à la version 1.0.12 et inclus dans chaque mod généré.
-
-  Corrections
-    - Correction des yeux tout blancs en jeu : les mods d’yeux sont désormais emballés au format mod.json, comme les cornes.
-    - Correction d’un crash du jeu causé par un iris généré dans un mauvais format.
-    - Les yeux « Lueur » et autres calques translucides ne sont plus pixellisés ni crénelés.
-    - L’hétérochromie ne fonctionnait que sur deux paires NaiK : elle marche maintenant sur toutes.
-    - Un deuxième clic sur un œil dans la Conversion le resélectionne au lieu de le dupliquer.
-    - La petite tête en haut des onglets Yeux et Conversion est maintenant bien cadrée.
-    - Le titre de la fenêtre n’est plus affiché en double.
-
-Version 1.0.0  (2026-10-18)  -  Première version publique : Kaehotic Creations - Horns edition
-
-  Ajouts
-    - Le logiciel devient « Kaehotic Creations - Horns edition », livré en .exe prêt à l’emploi : aucun Python à installer.
-    - Signature de l’auteur sur l’écran de lancement, dans l’en-tête, dans les propriétés du .exe, dans les notices et dans chaque mod généré (auteur « Kaeh »).
-    - Remerciements affichés discrètement en bas de l’écran de lancement.
-    - L’ASI est joint au mod : « Générer » produit un seul .zip pour DMM, avec les cornes dans « Mods » et l’ASI dans « Mods ASI ».
-    - Tes réglages sont enregistrés dans le .zip du mod : dépose-le dans « Profils » pour retrouver ton profil.
-    - 12 nouveaux modèles de cornes tirés du Pack1 (Croissant strié, Bélier sculpté, Grandes volutes, Crête, Antilope, Bélier enroulé, Ramure, Grand bélier, Épines et leurs variantes), chacun avec sa propre texture.
-    - Chaque modèle se pose tout seul sur le crâne, et la couleur comme la pointe colorée fonctionnent sur tous.
-    - Pinceau de zones : peins une partie d’un modèle (pointe, branche…) pour en faire des moyennes ou petites cornes réglables séparément.
-    - Le pinceau de zones propose « Remplir le morceau », la symétrie, un bord adouci et l’annulation (Ctrl+Z) ; les zones sont enregistrées par modèle dans le profil.
-    - Un encadré rouge prévient quand une couleur cuite dans la texture empêche l’ASI de reconnaître les cornes.
-
-  Améliorations
-    - Les mods sont enregistrés par défaut dans un dossier « Sortie » à côté du logiciel.
-    - Chaque génération crée un seul .zip, toujours au même nom, pour remplacer l’ancien mod dans DMM au lieu de s’y ajouter.
-    - Les textures des cornes passent en 2048, quatre fois plus détaillées.
-    - Les mises à jour par glisser-déposer acceptent les gros fichiers (jusqu’à 8 Go) et le .exe utilise bien le code mis à jour.
-    - Les fichiers du logiciel et l’export hors jeu portent le nouveau nom (Kaehotic_Horns.obj).
-    - L’ASI inclus est mis à jour (1.0.1, 1.0.3 puis 1.0.5) et reconnaît les nouveaux modèles pour la couleur en jeu.
-
-  Corrections
-    - Correction d’un crash du jeu au démarrage causé par l’ASI 1.0.0, remplacé par la 1.0.1.
-    - Le mod n’est plus créé deux fois (dossier et .zip) à chaque génération.
-    - Les vignettes des modèles s’affichent maintenant dans la fenêtre du logiciel.
-    - Fini les cornes blanches dans l’aperçu en changeant vite de modèle : la texture attend que la bonne forme soit chargée.
-    - Les modèles ne s’affichent plus cassés ni sans texture : chaque modèle garde sa propre sculpture et ses images d’aperçu.
-    - Correction de l’échec de construction du .exe (icône et interface introuvables).
-
-Version 0.9  (2026-10-18)  -  Alpha : performances, boucle d’oreille et refonte de l’ergonomie
-
-  Ajouts
-    - Nouveau support « Boucle d’oreille gauche » : les cornes peuvent être portées sur la boucle d’oreille en plus du casque.
-    - Fichier dédié à la boucle gauche : seule elle porte les cornes, la boucle droite reste normale.
-    - Option « Afficher la boucle d’oreille dans l’aperçu 3D », avec son point d’accroche qui suit les valeurs du socket.
-    - Mode Déplacer : Ctrl+A sélectionne toutes les cornes, Ctrl+clic un seul ensemble, puis glisser à la souris pour les placer.
-    - Ambiance « Eldritch » (bleu nuit et vert, accents violets) avec le logo du créateur, activée au premier lancement.
-    - Une petite fée cyan lumineuse volette derrière les panneaux (désactivable).
-    - Écran de lancement avec le logo, un cercle de runes, des braises et des volutes d’ombre façon Cthulhu ; le logo devient aussi l’icône du .exe.
-    - Navigation par catégories : 8 boutons (Placement, Cornes, Couleur, Visage, Profils, Mod & jeu, Ambiance, Tout) remplacent la longue colonne de sections.
-    - Nouveau style « Ébène, pointe colorée » avec un curseur « Longueur colorée depuis la pointe ».
-    - L’onglet « Autre » accepte n’importe quel modèle du jeu en .obj ou .pac comme repère gris.
-
-  Améliorations
-    - Aperçu jusqu’à 5 fois plus rapide : chaque mouvement de curseur passe de 0,87 s à 0,13 s en 2D et à 0,20 s en 3D, et la génération du mod de 0,9 s à 0,25 s.
-    - Onglets simplifiés : Ceinture, Torse et Jambes/pieds sont retirés, et « Dos » devient « Capes / ailes », qui ne reconnaît que les capes et ailes.
-    - Placement exact sur la boucle d’oreille, calculé depuis le squelette du jeu : les cornes tombent en jeu à la place de l’aperçu.
-    - Les fichiers de la boucle d’oreille sont rangés au vrai chemin du jeu.
-    - La souris ne règle plus que gauche/droite et hauteur ; la profondeur reste au curseur, et l’aide s’affiche à côté du bouton Déplacer.
-    - Le logiciel démarre dans la langue de Windows (français, anglais, allemand, espagnol ou russe), sauf choix manuel retenu.
-    - Profils en première catégorie, et le dernier profil chargé ou enregistré est réaffiché au démarrage.
-    - Écran de lancement de 6 secondes avec une aura plus douce, fermable d’un clic.
-
-  Corrections
-    - Correction des polygones éclatés en retirant puis remettant la boucle d’oreille (table des niveaux de détail écrite à l’envers), aussi corrigée pour la lanterne.
-    - Les cornes n’apparaissent plus en double quand les deux boucles d’oreille sont portées.
-    - La chaîne dorée de la boucle d’origine ne reste plus à côté des cornes.
-    - Les petites cornes gauches ne se déforment plus et suivent les grandes lors d’un déplacement global.
-    - Les cornes ne sortent plus noires ni huileuses : retour au matériau et aux textures d’origine.
-    - Les panneaux de la lanterne, de Capes / ailes et d’Autre, masqués par erreur depuis les catégories, sont de retour.
-
-
-============================================================
 Kaehotic Creations - Horns edition - CHANGELOG
 ============================================================
+
+Version 1.3.10  (2026-12-14)  -  Quality of life for eyes and horns
+
+  Added
+    - Undo / Redo now covers every horn slider (placement, size, colour...), not only mouse moves: Undo and Redo buttons at the bottom, Ctrl + Z / Ctrl + Y, even when a slider has focus. One slider drag counts as one step.
+    - Autosave: the current horn and eye settings are kept while you work. If the tool closes without saving, it offers to pick up where you left off on the next launch.
+    - Eyes: each colour (tint, inner) has a colour code field (#RRGGBB) and an eyedropper to pick a colour anywhere on screen. “Copy to the other eye” button in heterochromia mode.
+    - Horn and eye profiles as thumbnails: each saved profile keeps a small picture of its preview, and a star makes it a favourite at the top of the list.
+    - Horns: “Compare to profile” shows the loaded profile in grey over your current settings. “PNG capture” saves the 3D preview to the output folder, under captures.
+    - “Install in the ASI only”: with the earring support, only installs the preset in bin64\KaehoticCreation\presets\horns, without making the DMM zip.
+
+Version 1.3.9  (2026-12-14)  -  My ASI presets, game diagnostics and tests
+
+  Added
+    - Mod & game › My ASI presets: the list of horn presets the ASI will see on its next start, in its order, with Rename and Delete. Deleting or renaming also removes the copy the ASI keeps in KaehoticCreation.data: before, a preset deleted from the folder stayed in game. The game must be closed.
+    - The ASI only takes 15 horn presets, Demon Horns and Woods Horns included. The tool warns when space runs low and says, after each generation, which presets will be ignored in game.
+    - Mod & game › Game diagnostics: exe version and Steam build, archives read and their format, where the earring, its prefab, helmet 0151 and Kliff’s head come from (your game or the data/ copy), ASI found and its modules, presets. “Copy the report” button for a help request.
+    - Each installed preset remembers the game version it was made for. After a game update, the game pill lists the presets to regenerate and offers the “Regenerate all my profiles” button. The game exe version also shows in that pill.
+
+  Improved
+    - Building the exe first runs tests (archive reading in the 2.06 and 2.07.01 formats, ASI presets): if a test fails, the exe is not built.
+    - Author’s exe: a dropped update of gamefs.py is now used (the built-in code was used instead).
+
+Version 1.3.8  (2026-12-14)  -  Game 2.07.01: sturdier archive reading, presets in bin64\KaehoticCreation
+
+  Fixed
+    - Game 2.07.01: archive indexes (0.pamt) are read exactly like the ASI reads them: name lengths as variable-length integers (a name over 127 characters made reading the whole game fail), .paz number on 16 bits (above 255 the wrong .paz was opened), files at the root of an archive, and the extension table is recognised even when it does not start with an empty extension.
+    - If an index cannot be read in the new format, the tool tries the old one (game 2.06 and earlier) instead of skipping that archive group.
+
+  Improved
+    - Horn presets are always installed in Crimson Desert\bin64\KaehoticCreation\presets\horns (and eyes in presets\eyes), even when the ASI sits in bin64\scripts or plugins: in that case a copy is also put next to the ASI, in the KaehoticCreation folder it reads.
 
 Version 1.3.7  (2026-12-14)  -  Game 2.07.01 and presets in presets\horns
 
@@ -509,4 +268,3 @@ Version 0.9  (2026-10-18)  -  Alpha: performance, earring support and usability 
     - The small left horns no longer deform and follow the large ones during a global move.
     - Horns no longer come out black or oily: back to the original material and textures.
     - The lantern, Capes / wings and Other panels, hidden by mistake since categories arrived, are back.
-
